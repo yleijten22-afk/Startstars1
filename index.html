@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StartStars Global — Ecosysteemplatform voor Jongerentransitie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    *, body { font-family: 'IBM Plex Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .max-ch { max-width: 68ch; }
+    [data-animate] { opacity: 0; transform: translateY(20px); transition: opacity 300ms ease-out, transform 300ms ease-out; }
+    [data-animate].visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      [data-animate] { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased">
+
+  <!-- NAVIGATIE -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0F2D52] border-b border-[#1E3D6B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-[#0F766E] rounded-sm flex items-center justify-center flex-shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <span class="text-white font-semibold text-base tracking-tight">StartStars Global</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#ecosysteem" class="text-blue-200 hover:text-white text-sm font-medium transition-colors duration-200 cursor-pointer">Ecosysteem</a>
+          <a href="#visie" class="text-blue-200 hover:text-white text-sm font-medium transition-colors duration-200 cursor-pointer">Visie</a>
+          <a href="#entiteiten" class="text-blue-200 hover:text-white text-sm font-medium transition-colors duration-200 cursor-pointer">Entiteiten</a>
+          <a href="#governance" class="text-blue-200 hover:text-white text-sm font-medium transition-colors duration-200 cursor-pointer">Governance</a>
+          <a href="#contact" class="bg-[#0369A1] hover:bg-[#0284C7] text-white text-sm font-medium px-5 py-2 rounded-sm transition-colors duration-200 cursor-pointer">Contact</a>
+        </div>
+        <button id="mob-btn" class="md:hidden text-white p-2 cursor-pointer" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden md:hidden bg-[#0F2D52] border-t border-[#1E3D6B] px-4 py-4 space-y-1">
+      <a href="#ecosysteem" class="block text-blue-200 hover:text-white text-sm font-medium py-2.5 transition-colors cursor-pointer">Ecosysteem</a>
+      <a href="#visie" class="block text-blue-200 hover:text-white text-sm font-medium py-2.5 transition-colors cursor-pointer">Visie</a>
+      <a href="#entiteiten" class="block text-blue-200 hover:text-white text-sm font-medium py-2.5 transition-colors cursor-pointer">Entiteiten</a>
+      <a href="#governance" class="block text-blue-200 hover:text-white text-sm font-medium py-2.5 transition-colors cursor-pointer">Governance</a>
+      <a href="#contact" class="block bg-[#0369A1] text-white text-sm font-medium px-4 py-2.5 rounded-sm hover:bg-[#0284C7] transition-colors text-center mt-2 cursor-pointer">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="pt-16 bg-[#0F2D52] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="h-px w-8 bg-[#0F766E]"></div>
+          <span class="text-[#0F766E] text-xs font-semibold uppercase tracking-widest">Internationaal Ecosysteemplatform</span>
+        </div>
+        <h1 class="text-4xl lg:text-5xl font-semibold leading-tight mb-6">
+          Een gestructureerd ecosysteem voor de transitie van jongeren naar zelfstandige maatschappelijke participatie.
+        </h1>
+        <p class="text-blue-200 text-lg leading-relaxed max-ch mb-10">
+          StartStars Global integreert zorg, ontwikkeling en zelfstandig wonen in één modulair systeem — met gescheiden verantwoordelijkheden per entiteit, heldere governance en een gedocumenteerde methodologie als fundament.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#ecosysteem" class="inline-flex items-center justify-center gap-2 bg-[#0369A1] hover:bg-[#0284C7] text-white font-medium px-6 py-3 rounded-sm transition-colors duration-200 cursor-pointer">
+            Bekijk het ecosysteem
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#governance" class="inline-flex items-center justify-center gap-2 border border-[#475569] hover:border-blue-300 text-blue-200 hover:text-white font-medium px-6 py-3 rounded-sm transition-colors duration-200 cursor-pointer">
+            Governance & structuur
+          </a>
+        </div>
+      </div>
+
+      <!-- Drie-lagenmodel -->
+      <div class="mt-16 lg:mt-20">
+        <p class="text-blue-400 text-xs font-semibold uppercase tracking-widest mb-4">Systeemstructuur — drie gescheiden lagen</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#1E3D6B]">
+          <div class="bg-[#0F2D52] p-6 hover:bg-[#132F57] transition-colors duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-blue-400">Laag 01 — Concept</span>
+              <div class="w-2 h-2 rounded-full bg-white opacity-60"></div>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-2">GlobalMindCare</h3>
+            <p class="text-blue-300 text-sm leading-relaxed">Visie, methodologie & intellectueel eigendom. Geen directe uitvoering.</p>
+            <div class="mt-5 pt-5 border-t border-[#1E3D6B]">
+              <span class="text-[10px] uppercase tracking-widest text-blue-500">Eigendom</span>
+            </div>
+          </div>
+          <div class="bg-[#0F766E]/10 border-l border-r border-[#0F766E]/20 p-6 hover:bg-[#0F766E]/15 transition-colors duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F766E]">Laag 02 — Ervaring</span>
+              <div class="w-2 h-2 rounded-full bg-[#0F766E]"></div>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-2">StartStars</h3>
+            <p class="text-blue-300 text-sm leading-relaxed">Persoonlijke ontwikkeling & ondernemerschap. Geen zorg, geen wonen.</p>
+            <div class="mt-5 pt-5 border-t border-[#0F766E]/20">
+              <span class="text-[10px] uppercase tracking-widest text-[#0F766E]/70">Uitvoering</span>
+            </div>
+          </div>
+          <div class="bg-[#0369A1]/10 border-l border-[#0369A1]/20 p-6 hover:bg-[#0369A1]/15 transition-colors duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0369A1]">Laag 03 — Uitvoering</span>
+              <div class="w-2 h-2 rounded-full bg-[#0369A1]"></div>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-2">USC / StarHomes</h3>
+            <p class="text-blue-300 text-sm leading-relaxed">Zelfstandig wonen & maatschappelijke participatie. Geen behandeling.</p>
+            <div class="mt-5 pt-5 border-t border-[#0369A1]/20">
+              <span class="text-[10px] uppercase tracking-widest text-[#0369A1]/70">Realisatie</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center gap-2 text-blue-500 text-xs">
+          <i data-lucide="info" class="w-3 h-3 flex-shrink-0"></i>
+          <span>Elke laag heeft een gescheiden juridische identiteit en verantwoordelijkheid. Geen overlap in accountability.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIE & MISSIE -->
+  <section id="visie" class="bg-[#F8FAFC] py-20 lg:py-28 border-b border-[#CBD5E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-4" data-animate>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="h-px w-6 bg-[#0F2D52]"></div>
+            <span class="text-[#0F2D52] text-xs font-semibold uppercase tracking-widest">Visie & Missie</span>
+          </div>
+          <h2 class="text-3xl font-medium text-[#0F172A] leading-snug mb-4">Het fundament van het systeem</h2>
+          <p class="text-[#475569] text-sm leading-relaxed">De visie is niet de inspiratie — het is de structurele basis waaruit alle operationele kaders zijn afgeleid.</p>
+        </div>
+        <div class="lg:col-span-8 space-y-8" data-animate>
+          <div class="border-l-2 border-[#0F2D52] pl-6">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0F2D52] block mb-3">Visie</span>
+            <p class="text-[#0F172A] text-lg leading-relaxed max-ch">
+              Een samenleving waarin jongeren die uitstromen uit traditionele zorgsystemen beschikken over een gedefinieerd, methodologisch onderbouwd transitiepad — van zorg naar volwaardige maatschappelijke participatie.
+            </p>
+          </div>
+          <div class="border-l-2 border-[#0F766E] pl-6">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0F766E] block mb-3">Missie</span>
+            <p class="text-[#0F172A] text-lg leading-relaxed max-ch">
+              Het systeem is ingericht om zorg, ontwikkeling en zelfstandig wonen te integreren in één modulair ecosysteem — met gescheiden verantwoordelijkheden per entiteit en een gedeelde methodologische basis als verbindende laag.
+            </p>
+          </div>
+          <div class="border-l-2 border-[#0369A1] pl-6">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0369A1] block mb-3">Methodologie</span>
+            <p class="text-[#0F172A] text-lg leading-relaxed max-ch">
+              De intellectuele eigendom, visie en methodologische kaders zijn belegd bij GlobalMindCare — de concept-laag van het ecosysteem. Uitvoering en operationele verantwoordelijkheid zijn structureel gescheiden van deze laag.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEEMMODEL -->
+  <section id="ecosysteem" class="bg-[#F0F4F8] py-20 lg:py-28 border-b border-[#CBD5E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12" data-animate>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="h-px w-6 bg-[#0F2D52]"></div>
+          <span class="text-[#0F2D52] text-xs font-semibold uppercase tracking-widest">Ecosysteemmodel</span>
+        </div>
+        <h2 class="text-3xl font-medium text-[#0F172A] mb-4">Hoe het systeem structureel werkt</h2>
+        <p class="text-[#475569] text-lg max-ch leading-relaxed">
+          Het ecosysteem bestaat uit drie lagen die elk een eigen verantwoordelijkheid dragen. De lagen zijn bewust ontworpen zonder overlap in accountability.
+        </p>
+      </div>
+
+      <!-- Transitiepad -->
+      <div class="bg-white border border-[#CBD5E1] p-6 lg:p-10 mb-8" data-animate>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-8">Transitiepad — van zorg naar maatschappelijke participatie</p>
+        <div class="flex flex-col md:flex-row items-stretch gap-1">
+          <div class="flex-1 border border-[#0F2D52]/20 bg-[#0F2D52]/5 p-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F2D52] block mb-1">Fase 1</span>
+            <span class="font-semibold text-[#0F172A] block">Zorg</span>
+            <p class="text-xs text-[#475569] mt-1">Traditioneel zorgsysteem</p>
+          </div>
+          <div class="hidden md:flex items-center px-2 text-[#CBD5E1]">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 border border-[#0F766E]/30 bg-[#0F766E]/5 p-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F766E] block mb-1">Fase 2</span>
+            <span class="font-semibold text-[#0F172A] block">Ontwikkeling</span>
+            <p class="text-xs text-[#475569] mt-1">StartStars programma's</p>
+          </div>
+          <div class="hidden md:flex items-center px-2 text-[#CBD5E1]">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 border border-[#0369A1]/30 bg-[#0369A1]/5 p-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0369A1] block mb-1">Fase 3</span>
+            <span class="font-semibold text-[#0F172A] block">Zelfstandig wonen</span>
+            <p class="text-xs text-[#475569] mt-1">USC / StarHomes</p>
+          </div>
+          <div class="hidden md:flex items-center px-2 text-[#CBD5E1]">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 border border-[#CBD5E1] bg-[#F8FAFC] p-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#475569] block mb-1">Fase 4</span>
+            <span class="font-semibold text-[#0F172A] block">Participatie</span>
+            <p class="text-xs text-[#475569] mt-1">Maatschappelijk actief</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drie laagkaarten -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" data-animate>
+        <!-- GlobalMindCare -->
+        <div class="bg-white border border-[#CBD5E1] border-t-4 border-t-[#0F2D52] p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 bg-[#0F2D52] rounded-sm flex items-center justify-center flex-shrink-0">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F2D52]">Concept-laag</span>
+          </div>
+          <h3 class="font-semibold text-[#0F172A] text-lg mb-3">GlobalMindCare</h3>
+          <p class="text-[#475569] text-sm leading-relaxed mb-5">
+            Draagt de visie, methodologie en het intellectueel eigendom. Verbindende basis — geen operationele uitvoering.
+          </p>
+          <div class="border-t border-[#F0F4F8] pt-4 space-y-2">
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F2D52] flex-shrink-0"></i>Visie & methodologie</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F2D52] flex-shrink-0"></i>Intellectueel eigendom</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F2D52] flex-shrink-0"></i>Kwaliteitskaders</div>
+            <div class="flex items-center gap-2 text-sm text-[#CBD5E1]"><i data-lucide="x" class="w-3 h-3 flex-shrink-0"></i><span class="text-[#475569]">Geen directe zorguitvoering</span></div>
+            <div class="flex items-center gap-2 text-sm text-[#CBD5E1]"><i data-lucide="x" class="w-3 h-3 flex-shrink-0"></i><span class="text-[#475569]">Geen commerciële activiteiten</span></div>
+          </div>
+        </div>
+
+        <!-- StartStars -->
+        <div class="bg-white border border-[#CBD5E1] border-t-4 border-t-[#0F766E] p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 bg-[#0F766E] rounded-sm flex items-center justify-center flex-shrink-0">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F766E]">Ervarings-laag</span>
+          </div>
+          <h3 class="font-semibold text-[#0F172A] text-lg mb-3">StartStars</h3>
+          <p class="text-[#475569] text-sm leading-relaxed mb-5">
+            Verzorgt persoonlijke ontwikkeling en ondernemerschap. Opereert onafhankelijk van zorg- en woonverantwoordelijkheid.
+          </p>
+          <div class="border-t border-[#F0F4F8] pt-4 space-y-2">
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F766E] flex-shrink-0"></i>Persoonlijke ontwikkeling</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F766E] flex-shrink-0"></i>Ondernemerschapstrajecten</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F766E] flex-shrink-0"></i>Competentieontwikkeling</div>
+            <div class="flex items-center gap-2 text-sm text-[#CBD5E1]"><i data-lucide="x" class="w-3 h-3 flex-shrink-0"></i><span class="text-[#475569]">Geen zorgactiviteiten</span></div>
+            <div class="flex items-center gap-2 text-sm text-[#CBD5E1]"><i data-lucide="x" class="w-3 h-3 flex-shrink-0"></i><span class="text-[#475569]">Geen huisvestingsverantwoordelijkheid</span></div>
+          </div>
+        </div>
+
+        <!-- USC / StarHomes -->
+        <div class="bg-white border border-[#CBD5E1] border-t-4 border-t-[#0369A1] p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 bg-[#0369A1] rounded-sm flex items-center justify-center flex-shrink-0">
+              <i data-lucide="home" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0369A1]">Uitvoerings-laag</span>
+          </div>
+          <h3 class="font-semibold text-[#0F172A] text-lg mb-3">USC / StarHomes</h3>
+          <p class="text-[#475569] text-sm leading-relaxed mb-5">
+            Realiseert zelfstandig wonen en maatschappelijke participatie. Behandeling valt buiten de scope.
+          </p>
+          <div class="border-t border-[#F0F4F8] pt-4 space-y-2">
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1] flex-shrink-0"></i>Zelfstandig wonen</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1] flex-shrink-0"></i>Maatschappelijke participatie</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1] flex-shrink-0"></i>Uitstroombegeleiding</div>
+            <div class="flex items-center gap-2 text-sm text-[#CBD5E1]"><i data-lucide="x" class="w-3 h-3 flex-shrink-0"></i><span class="text-[#475569]">Geen behandelactiviteiten</span></div>
+            <div class="flex items-center gap-2 text-sm text-[#CBD5E1]"><i data-lucide="x" class="w-3 h-3 flex-shrink-0"></i><span class="text-[#475569]">Geen ontwikkeltrajecten</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTITEITEN -->
+  <section id="entiteiten" class="bg-[#F8FAFC] py-20 lg:py-28 border-b border-[#CBD5E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12" data-animate>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="h-px w-6 bg-[#0F2D52]"></div>
+          <span class="text-[#0F2D52] text-xs font-semibold uppercase tracking-widest">Entiteiten</span>
+        </div>
+        <h2 class="text-3xl font-medium text-[#0F172A] mb-4">De drie onafhankelijke entiteiten</h2>
+        <p class="text-[#475569] text-lg max-ch leading-relaxed">
+          Elke entiteit beschikt over een zelfstandige juridische en operationele identiteit. De rollen zijn gedocumenteerd en onderling niet-overlappend.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <!-- GlobalMindCare -->
+        <div class="bg-white border border-[#CBD5E1] overflow-hidden" data-animate>
+          <div class="h-1 bg-[#0F2D52]"></div>
+          <div class="p-6 lg:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-3">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-9 h-9 bg-[#0F2D52] rounded-sm flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="layers" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F2D52] block">Entiteit 01</span>
+                    <h3 class="font-semibold text-[#0F172A] text-lg leading-tight">GlobalMindCare</h3>
+                  </div>
+                </div>
+                <span class="inline-block text-xs font-medium bg-[#0F2D52]/10 text-[#0F2D52] px-2.5 py-1 rounded-sm">Concept-laag</span>
+              </div>
+              <div class="lg:col-span-4">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Kernrol</h4>
+                <p class="text-[#0F172A] text-sm leading-relaxed">
+                  GlobalMindCare is de intellectuele en methodologische basis van het ecosysteem. De entiteit is verantwoordelijk voor visie-ontwikkeling, beheer van de methodologie en bescherming van het intellectueel eigendom. Directe zorg- of begeleidingsactiviteiten vallen buiten de scope.
+                </p>
+              </div>
+              <div class="lg:col-span-2">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Verantwoordelijk voor</h4>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F2D52]"></i>Visie</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F2D52]"></i>Methodologie</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F2D52]"></i>IP-beheer</div>
+                </div>
+              </div>
+              <div class="lg:col-span-3">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Niet verantwoordelijk voor</h4>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Directe zorguitvoering</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Commerciële activiteiten</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Huisvesting</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- StartStars -->
+        <div class="bg-white border border-[#CBD5E1] overflow-hidden" data-animate>
+          <div class="h-1 bg-[#0F766E]"></div>
+          <div class="p-6 lg:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-3">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-9 h-9 bg-[#0F766E] rounded-sm flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0F766E] block">Entiteit 02</span>
+                    <h3 class="font-semibold text-[#0F172A] text-lg leading-tight">StartStars</h3>
+                  </div>
+                </div>
+                <span class="inline-block text-xs font-medium bg-[#0F766E]/10 text-[#0F766E] px-2.5 py-1 rounded-sm">Ervarings-laag</span>
+              </div>
+              <div class="lg:col-span-4">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Kernrol</h4>
+                <p class="text-[#0F172A] text-sm leading-relaxed">
+                  StartStars verzorgt de ontwikkeling van persoonlijke competenties en ondernemerschap voor jongeren in transitie. De entiteit is aanspreekbaar op de kwaliteit en continuïteit van de ontwikkeltrajecten — niet op zorg- of woonverantwoordelijkheid.
+                </p>
+              </div>
+              <div class="lg:col-span-2">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Verantwoordelijk voor</h4>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F766E]"></i>Ontwikkeling</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F766E]"></i>Ondernemerschap</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0F766E]"></i>Competenties</div>
+                </div>
+              </div>
+              <div class="lg:col-span-3">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Niet verantwoordelijk voor</h4>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Zorgactiviteiten</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Huisvesting</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Behandeling</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USC / StarHomes -->
+        <div class="bg-white border border-[#CBD5E1] overflow-hidden" data-animate>
+          <div class="h-1 bg-[#0369A1]"></div>
+          <div class="p-6 lg:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-3">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-9 h-9 bg-[#0369A1] rounded-sm flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="home" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0369A1] block">Entiteit 03</span>
+                    <h3 class="font-semibold text-[#0F172A] text-lg leading-tight">USC / StarHomes</h3>
+                  </div>
+                </div>
+                <span class="inline-block text-xs font-medium bg-[#0369A1]/10 text-[#0369A1] px-2.5 py-1 rounded-sm">Uitvoerings-laag</span>
+              </div>
+              <div class="lg:col-span-4">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Kernrol</h4>
+                <p class="text-[#0F172A] text-sm leading-relaxed">
+                  USC / StarHomes realiseert zelfstandige woonplekken en faciliteert maatschappelijke participatie. Behandeling en klinische begeleiding vallen buiten de scope — verantwoordelijkheid is uitsluitend gericht op wonen en integratie.
+                </p>
+              </div>
+              <div class="lg:col-span-2">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Verantwoordelijk voor</h4>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Wonen</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Participatie</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Uitstroom</div>
+                </div>
+              </div>
+              <div class="lg:col-span-3">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-[#475569] mb-2">Niet verantwoordelijk voor</h4>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Behandelactiviteiten</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>Ontwikkeltrajecten</div>
+                  <div class="flex items-center gap-1.5 text-sm text-[#475569]"><i data-lucide="x" class="w-3 h-3 text-[#CBD5E1]"></i>IP-eigendom</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section id="governance" class="bg-[#0F2D52] py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12" data-animate>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="h-px w-6 bg-[#0F766E]"></div>
+          <span class="text-[#0F766E] text-xs font-semibold uppercase tracking-widest">Governance</span>
+        </div>
+        <h2 class="text-3xl font-medium text-white mb-4">Bestuurlijke structuur & verantwoordelijkheidsscheiding</h2>
+        <p class="text-blue-200 text-lg max-ch leading-relaxed">
+          De governance van StartStars Global is ingericht op transparantie, juridische helderheid en operationele onafhankelijkheid per entiteit. Aanspreekbaarheid is per laag gedocumenteerd en vastgelegd.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6" data-animate>
+        <div class="bg-white/5 border border-white/10 p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center">
+              <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+            </div>
+            <h3 class="font-semibold text-white">Juridische scheiding</h3>
+          </div>
+          <div class="space-y-5">
+            <div class="border-b border-white/10 pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-blue-300 block mb-1.5">Paraplustructuur</span>
+              <p class="text-blue-100 text-sm leading-relaxed">StartStars Global opereert als overkoepelende juridische entiteit. Elke onderliggende entiteit beschikt over een zelfstandige rechtspositie binnen de paraplustructuur.</p>
+            </div>
+            <div class="border-b border-white/10 pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-blue-300 block mb-1.5">Accountability-scheiding</span>
+              <p class="text-blue-100 text-sm leading-relaxed">Zorg-, ontwikkel- en woonactiviteiten zijn ondergebracht in gescheiden juridische entiteiten. Commerciële belangen zijn structureel gescheiden van zorgverantwoordelijkheid.</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-blue-300 block mb-1.5">Compliance</span>
+              <p class="text-blue-100 text-sm leading-relaxed">De structuur is ingericht conform relevante stelstelwetgeving voor jeugdhulp en maatschappelijke ondersteuning. Operationele kaders zijn gedocumenteerd en toetsbaar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center">
+              <i data-lucide="git-branch" class="w-4 h-4 text-white"></i>
+            </div>
+            <h3 class="font-semibold text-white">Bestuursniveaus</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3 p-3 bg-white/5">
+              <div class="w-6 h-6 bg-[#0F2D52] border border-white/20 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-[9px] font-bold text-white">1</span>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white block">Paraplu-bestuur</span>
+                <span class="text-xs text-blue-300">StartStars Global — strategisch & eindverantwoordelijk</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-white/5">
+              <div class="w-6 h-6 bg-[#0F2D52] border border-white/20 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-[9px] font-bold text-white">2</span>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white block">Methodologisch kader</span>
+                <span class="text-xs text-blue-300">GlobalMindCare — inhoudelijk & kwaliteitsborging</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-[#0F766E]/10">
+              <div class="w-6 h-6 bg-[#0F766E] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-[9px] font-bold text-white">3</span>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white block">Operationele uitvoering</span>
+                <span class="text-xs text-blue-300">StartStars & USC/StarHomes — per entiteit aanspreekbaar</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-[#0369A1]/10">
+              <div class="w-6 h-6 bg-[#0369A1] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-[9px] font-bold text-white">4</span>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white block">Externe toetsing</span>
+                <span class="text-xs text-blue-300">Gemeenten & partners — contractueel vastgelegd</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" data-animate>
+        <div class="bg-white/5 border border-white/10 p-5 text-center">
+          <i data-lucide="file-check" class="w-6 h-6 text-[#0F766E] mx-auto mb-3"></i>
+          <span class="text-white text-sm font-medium block">Gedocumenteerde governance</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-5 text-center">
+          <i data-lucide="scale" class="w-6 h-6 text-[#0F766E] mx-auto mb-3"></i>
+          <span class="text-white text-sm font-medium block">Juridische entiteitsscheiding</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-5 text-center">
+          <i data-lucide="shield-check" class="w-6 h-6 text-[#0F766E] mx-auto mb-3"></i>
+          <span class="text-white text-sm font-medium block">Compliance-gericht ontwerp</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-5 text-center">
+          <i data-lucide="repeat" class="w-6 h-6 text-[#0F766E] mx-auto mb-3"></i>
+          <span class="text-white text-sm font-medium block">Schaalbare structuur</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOEPASSING & IMPACT -->
+  <section id="toepassing" class="bg-[#F8FAFC] py-20 lg:py-28 border-b border-[#CBD5E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12" data-animate>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="h-px w-6 bg-[#0F2D52]"></div>
+          <span class="text-[#0F2D52] text-xs font-semibold uppercase tracking-widest">Toepassing & Impact</span>
+        </div>
+        <h2 class="text-3xl font-medium text-[#0F172A] mb-4">Wat het systeem mogelijk maakt</h2>
+        <p class="text-[#475569] text-lg max-ch leading-relaxed">
+          Het ecosysteem is ontworpen voor structurele samenwerking met gemeenten en zorgpartners. De modulaire opbouw maakt gedifferentieerde inzet per context mogelijk — zonder afbreuk aan de governance-integriteit van het geheel.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10" data-animate>
+        <div class="bg-white border border-[#CBD5E1] p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-[#F0F4F8] rounded-sm flex items-center justify-center">
+              <i data-lucide="building-2" class="w-4 h-4 text-[#0F2D52]"></i>
+            </div>
+            <h3 class="font-semibold text-[#0F172A]">Voor gemeenten</h3>
+          </div>
+          <p class="text-[#475569] text-sm leading-relaxed mb-5">
+            Gemeenten kunnen het ecosysteem inzetten als gestructureerd uitstroompad voor jongeren uit de jeugdhulp. De modulaire opbouw maakt inkoop per laag mogelijk, afhankelijk van de lokale beleidscontext.
+          </p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Inkoop per entiteit mogelijk</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Definieerbaar uitstroomtraject</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Toetsbare verantwoordelijkheid</div>
+          </div>
+        </div>
+        <div class="bg-white border border-[#CBD5E1] p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-[#F0F4F8] rounded-sm flex items-center justify-center">
+              <i data-lucide="handshake" class="w-4 h-4 text-[#0F766E]"></i>
+            </div>
+            <h3 class="font-semibold text-[#0F172A]">Voor zorgpartners</h3>
+          </div>
+          <p class="text-[#475569] text-sm leading-relaxed mb-5">
+            Zorgorganisaties sluiten aan als toeleverend systeem voor jongeren die klaar zijn voor de volgende fase. De aansluiting is gedefinieerd en vereist geen inhoudelijke overlap met de interne methodologie van de partner.
+          </p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Duidelijk aansluitprotocol</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Geen methodologische overlap</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Helder transfermoment</div>
+          </div>
+        </div>
+        <div class="bg-white border border-[#CBD5E1] p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-[#F0F4F8] rounded-sm flex items-center justify-center">
+              <i data-lucide="globe" class="w-4 h-4 text-[#0369A1]"></i>
+            </div>
+            <h3 class="font-semibold text-[#0F172A]">Schaalbaarheid</h3>
+          </div>
+          <p class="text-[#475569] text-sm leading-relaxed mb-5">
+            De structuur is modulair en schaalbaar zonder de governance te ondermijnen. Nieuwe regio's of partners kunnen worden toegevoegd zonder aanpassing van de verantwoordelijkheidsstructuur per entiteit.
+          </p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Modulaire uitbreiding</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Governance blijft intact</div>
+            <div class="flex items-center gap-2 text-sm text-[#0F172A]"><i data-lucide="check" class="w-3 h-3 text-[#0369A1]"></i>Internationale replicatie mogelijk</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#F0F4F8] border border-[#CBD5E1] p-6 lg:p-8" data-animate>
+        <h3 class="font-semibold text-[#0F172A] mb-6">Mogelijke samenwerkingsvormen</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-[#CBD5E1] p-5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0F2D52] block mb-2">Optie A</span>
+            <h4 class="font-medium text-[#0F172A] mb-1.5">Volledig ecosysteem</h4>
+            <p class="text-sm text-[#475569]">Gemeente of regio neemt het volledige traject af — van ontwikkeling tot zelfstandig wonen.</p>
+          </div>
+          <div class="bg-white border border-[#CBD5E1] p-5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0F766E] block mb-2">Optie B</span>
+            <h4 class="font-medium text-[#0F172A] mb-1.5">Losse entiteiten</h4>
+            <p class="text-sm text-[#475569]">Inkoop van één of meerdere entiteiten afzonderlijk, passend bij de lokale beleidssituatie.</p>
+          </div>
+          <div class="bg-white border border-[#CBD5E1] p-5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0369A1] block mb-2">Optie C</span>
+            <h4 class="font-medium text-[#0F172A] mb-1.5">Pilottraject</h4>
+            <p class="text-sm text-[#475569]">Gedefinieerde pilotperiode met één entiteit als instap, met uitbreidingsoptie op het gehele systeem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-[#F0F4F8] py-20 lg:py-28 border-b border-[#CBD5E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <div data-animate>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="h-px w-6 bg-[#0F2D52]"></div>
+            <span class="text-[#0F2D52] text-xs font-semibold uppercase tracking-widest">Contact</span>
+          </div>
+          <h2 class="text-3xl font-medium text-[#0F172A] mb-6">Formeel contact via de parapluorganisatie</h2>
+          <p class="text-[#475569] text-lg leading-relaxed mb-8 max-ch">
+            Vragen over het ecosysteem, governance of samenwerkingsmogelijkheden worden behandeld via StartStars Global als parapluorganisatie. Entiteit-specifieke contacten worden na intake doorgeleid.
+          </p>
+          <div class="space-y-5">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 bg-white border border-[#CBD5E1] rounded-sm flex items-center justify-center flex-shrink-0">
+                <i data-lucide="mail" class="w-4 h-4 text-[#0F2D52]"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#475569] block mb-0.5">E-mail</span>
+                <span class="text-[#0F172A] text-sm">info@startstarsglobal.com</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 bg-white border border-[#CBD5E1] rounded-sm flex items-center justify-center flex-shrink-0">
+                <i data-lucide="landmark" class="w-4 h-4 text-[#0F2D52]"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#475569] block mb-0.5">Organisatie</span>
+                <span class="text-[#0F172A] text-sm">StartStars Global — Internationaal Parapluplatform</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 bg-white border border-[#CBD5E1] rounded-sm flex items-center justify-center flex-shrink-0">
+                <i data-lucide="clock" class="w-4 h-4 text-[#0F2D52]"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#475569] block mb-0.5">Reactietijd</span>
+                <span class="text-[#0F172A] text-sm">Binnen 3 werkdagen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#CBD5E1] p-6 lg:p-8" data-animate>
+          <h3 class="font-semibold text-[#0F172A] mb-6">Contactformulier</h3>
+          <form class="space-y-4" onsubmit="handleSubmit(event)">
+            <div>
+              <label for="name" class="block text-xs font-semibold uppercase tracking-widest text-[#475569] mb-1.5">Naam <span class="text-red-500">*</span></label>
+              <input type="text" id="name" name="name" required class="w-full border border-[#CBD5E1] px-4 py-3 text-sm text-[#0F172A] bg-[#F8FAFC] focus:outline-none focus:border-[#0369A1] focus:ring-1 focus:ring-[#0369A1] transition-colors" placeholder="Volledige naam">
+            </div>
+            <div>
+              <label for="org" class="block text-xs font-semibold uppercase tracking-widest text-[#475569] mb-1.5">Organisatie <span class="text-red-500">*</span></label>
+              <input type="text" id="org" name="org" required class="w-full border border-[#CBD5E1] px-4 py-3 text-sm text-[#0F172A] bg-[#F8FAFC] focus:outline-none focus:border-[#0369A1] focus:ring-1 focus:ring-[#0369A1] transition-colors" placeholder="Gemeente / organisatienaam">
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-widest text-[#475569] mb-1.5">E-mailadres <span class="text-red-500">*</span></label>
+              <input type="email" id="email" name="email" required class="w-full border border-[#CBD5E1] px-4 py-3 text-sm text-[#0F172A] bg-[#F8FAFC] focus:outline-none focus:border-[#0369A1] focus:ring-1 focus:ring-[#0369A1] transition-colors" placeholder="naam@organisatie.nl">
+            </div>
+            <div>
+              <label for="subject" class="block text-xs font-semibold uppercase tracking-widest text-[#475569] mb-1.5">Onderwerp</label>
+              <select id="subject" name="subject" class="w-full border border-[#CBD5E1] px-4 py-3 text-sm text-[#0F172A] bg-[#F8FAFC] focus:outline-none focus:border-[#0369A1] focus:ring-1 focus:ring-[#0369A1] transition-colors cursor-pointer">
+                <option value="">Selecteer een onderwerp</option>
+                <option>Informatieaanvraag ecosysteem</option>
+                <option>Samenwerkingsverkenning</option>
+                <option>Governance & compliance</option>
+                <option>Pilottraject</option>
+                <option>Overig</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-widest text-[#475569] mb-1.5">Bericht <span class="text-red-500">*</span></label>
+              <textarea id="message" name="message" rows="4" required class="w-full border border-[#CBD5E1] px-4 py-3 text-sm text-[#0F172A] bg-[#F8FAFC] focus:outline-none focus:border-[#0369A1] focus:ring-1 focus:ring-[#0369A1] transition-colors resize-none" placeholder="Omschrijf uw vraag of de samenwerkingscontext..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-[#0369A1] hover:bg-[#0284C7] text-white font-medium py-3 px-6 transition-colors duration-200 cursor-pointer flex items-center justify-center gap-2">
+              Bericht verzenden
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+            <div id="form-success" class="hidden bg-[#0F766E]/10 border border-[#0F766E]/30 text-[#0F766E] text-sm px-4 py-3 flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0"></i>
+              Bericht verzonden. U ontvangt binnen 3 werkdagen een reactie.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0F172A] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-6 h-6 bg-[#0F766E] rounded-sm flex items-center justify-center">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="text-white font-semibold text-sm">StartStars Global</span>
+          </div>
+          <p class="text-[#475569] text-xs">Internationaal Parapluplatform — Ecosysteem voor Jongerentransitie</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#0F2D52] border border-white/20"></div><span class="text-[#475569] text-xs">GlobalMindCare</span></div>
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#0F766E]"></div><span class="text-[#475569] text-xs">StartStars</span></div>
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#0369A1]"></div><span class="text-[#475569] text-xs">USC / StarHomes</span></div>
+        </div>
+        <p class="text-[#475569] text-xs">© 2024 StartStars Global. Alle rechten voorbehouden.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile menu
+    document.getElementById('mob-btn').addEventListener('click', function() {
+      const menu = document.getElementById('mob-menu');
+      menu.classList.toggle('hidden');
+      lucide.createIcons();
+    });
+    document.querySelectorAll('#mob-menu a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        document.getElementById('mob-menu').classList.add('hidden');
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-animate]').forEach(function(el) {
+      observer.observe(el);
+    });
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Verzenden...';
+      setTimeout(function() {
+        document.getElementById('form-success').classList.remove('hidden');
+        lucide.createIcons();
+        e.target.reset();
+        btn.disabled = false;
+        btn.innerHTML = 'Bericht verzonden <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><polyline points="20 6 9 17 4 12"/></svg>';
+      }, 800);
+    }
+  </script>
+</body>
+</html>
